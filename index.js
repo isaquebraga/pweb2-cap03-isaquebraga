@@ -26,6 +26,14 @@ const server = http.createServer((req, res) => {
         res.end('<h1>Sobre</h1>');
         return
     }
+
+    if (req.method === 'GET' && req.url.startsWith('/saudacao/')) {
+        const nome = decodeURIComponent(req.url.split('/')[2]);
+
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(`Olá, ${nome}!`);
+        return
+    }
 });
 
 server.listen(PORT, () => console.log(`Servidor em http://localhost:${PORT}`));
