@@ -100,6 +100,9 @@ const server = http.createServer((req, res) => {
         res.end('Acesso liberado');
         return
     }
+
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Rota não encontrada');
 });
 
 server.listen(PORT, () => console.log(`Servidor em http://localhost:${PORT}`));
