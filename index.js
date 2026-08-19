@@ -61,6 +61,12 @@ const server = http.createServer((req, res) => {
         res.end();
         return
     }
+
+    if (req.method === 'PATCH' && req.url === '/config') {
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Configuração atualizada');
+        return
+    }
 });
 
 server.listen(PORT, () => console.log(`Servidor em http://localhost:${PORT}`));
