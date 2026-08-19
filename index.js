@@ -67,6 +67,12 @@ const server = http.createServer((req, res) => {
         res.end('Configuração atualizada');
         return
     }
+
+    if (req.method === 'HEAD' && req.url === '/status') {
+        res.writeHead(200, { 'X-Status': 'ok' });
+        res.end();
+        return
+    }
 });
 
 server.listen(PORT, () => console.log(`Servidor em http://localhost:${PORT}`));
